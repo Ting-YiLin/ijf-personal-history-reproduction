@@ -19,4 +19,3 @@ Raw reader and event/feature equivalence have been checked on the supplied autho
 
 ## Fresh-run verification
 Run the locked raw-data entry from a clean checkout with authorized local inputs. `verification/CHECK_FRESH_R205.py` compares new-run table, plot and B07 results against the frozen paper targets, not against archived predictions. The semantic table selector schema is supplied under `engine/source/references/final_targets/` for comparison only. Run `engine/source/stage2_table_gate.py --run <new-run> --out <new-run>/FINAL_VALIDATION` before the paper comparator; the legacy gate status is not the R20.5 decision. The original HGB-26 isolated branch and numerical supplement checks also use fresh results.
-
