@@ -1,0 +1,90 @@
+{
+  "markets": {
+    "GROCERY": [
+      {
+        "role": "transactions_provider_raw",
+        "path": "REPLACE_WITH_PROVIDER_FILE/GROCERY/transactions_provider_raw",
+        "sha256": "1fa0700033f1e5d9bb6b09e2be063d8d68474d346e95c50f2833e09d083e0007"
+      },
+      {
+        "role": "products_provider_raw",
+        "path": "REPLACE_WITH_PROVIDER_FILE/GROCERY/products_provider_raw",
+        "sha256": "e13716feb9118d510b03077a39682a7a7aea75fa8f32aef38d1570d7df999376"
+      },
+      {
+        "role": "promotions_provider_raw",
+        "path": "REPLACE_WITH_PROVIDER_FILE/GROCERY/promotions_provider_raw",
+        "sha256": "15a729fdad31b10d3afedb058da31bcd6e9e68cb0207a43b3121264cd80198ba"
+      }
+    ],
+    "HM": [
+      {
+        "role": "transactions_provider_raw",
+        "path": "REPLACE_WITH_PROVIDER_FILE/HM/transactions_provider_raw",
+        "sha256": "5fcc90e80355e35aa04c04aa5c47587f4c6817eb3ba4ed3dc685b89a591559e3"
+      },
+      {
+        "role": "articles_provider_raw",
+        "path": "REPLACE_WITH_PROVIDER_FILE/HM/articles_provider_raw",
+        "sha256": "25f21882053517f7684ea43f524225a9481a7bb9aab9cf0abfc7fe8c4576a72b"
+      }
+    ],
+    "X5": [
+      {
+        "role": "retailhero_original_zip",
+        "path": "REPLACE_WITH_PROVIDER_FILE/X5/retailhero_original_zip",
+        "sha256": "866ace4ff511aa3ad548efba204b61c48048f020ba327616fafc2939c1e00362"
+      }
+    ],
+    "REES46": [
+      {
+        "role": "2019-Oct.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2019-Oct.csv.gz",
+        "sha256": "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147"
+      },
+      {
+        "role": "2019-Nov.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2019-Nov.csv.gz",
+        "sha256": "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213"
+      },
+      {
+        "role": "2019-Dec.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2019-Dec.csv.gz",
+        "sha256": "da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2"
+      },
+      {
+        "role": "2020-Jan.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2020-Jan.csv.gz",
+        "sha256": "5fa680c3c1951ab323b521392fa8413ac5440a21e629cc6df54d1889dd54d951"
+      },
+      {
+        "role": "2020-Feb.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2020-Feb.csv.gz",
+        "sha256": "e156cce8dce56957622e2bf5efa180daed8827e1bb123a713e09864a77086345"
+      },
+      {
+        "role": "2020-Mar.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2020-Mar.csv.gz",
+        "sha256": "aeb0b473c4d66faf1d152d171e1421e9982873c59c1f3044767ecf7d3d790fdc"
+      },
+      {
+        "role": "2020-Apr.csv.gz",
+        "path": "REPLACE_WITH_PROVIDER_FILE/REES46/2020-Apr.csv.gz",
+        "sha256": "dfd72e204870800f0c4c3688f37a4297b445f982e34869412a60ffc17e8b13bb"
+      }
+    ]
+  },
+  "designs": {
+    "grocery_retained_design": {
+      "path": "REPLACE_WITH_AUTHORIZED_FIXED_DESIGN_FILE/GROCERY_99_FROZEN_CANDIDATE_REFERENCE.csv",
+      "sha256": "0dbad50666ad898e72ff6875b56091bda2b1d7d63fc0755aba7f0936391855d4"
+    },
+    "rees_frozen_config": {
+      "path": "design/rees46/config.json",
+      "sha256": "fd036f16bf5dc4c6405d95196b209b2fcfe799b676f259b2f68223da2de18248"
+    }
+  },
+  "output_root": "runs",
+  "workers": 1,
+  "threads": 4
+}

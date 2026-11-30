@@ -1,0 +1,14 @@
+{
+  "policy_id": "R16_V4_AUTHOR_APPROVED_20261125",
+  "supersedes": "V3 acceptance section 4B only where conflicting, and all blanket 1e-8 final gates",
+  "identity": "exact",
+  "level_relative": 0.001,
+  "effect_relative": 0.01,
+  "diagnostic_absolute": 1e-08,
+  "near_zero_effect_screen": 0.0001,
+  "near_zero_rule": "REVIEW_NEAR_ZERO unless diagnostic exact agreement; preserve sign/zero/inference, assess absolute difference in domain units, no automatic division by near zero",
+  "rounded_only": "use distance to reference rounding interval; no integer relaxation",
+  "ci": "same estimand, clustering and reps; sign class unchanged; same-draw endpoint tolerance by quantity type, otherwise V3 Monte Carlo rank envelope; near-zero or changed sign class REVIEW",
+  "known_bug": "must repair independently of tolerance",
+  "comparison_reference": "R16 frozen manuscript and full precision official result; distinguish historical arm definitions; reference never computational input"
+}

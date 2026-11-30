@@ -1,0 +1,7 @@
+{
+  "main_pdf_sha256": "17d29e1d98b45e218d870c9be542935c892eeb84fed4851abc095cddb9a1cadf",
+  "appendix_pdf_sha256": "6199a838a4a7ab37f1b10b67273758ed791c3fb161ca2e54951db45c6cf34cfa",
+  "appendix_page": 19,
+  "hash_source": "Workpackage ENGINE_LOCKS.json; independently compared to supplied PDF bytes.",
+  "pdfs_bundled": false
+}

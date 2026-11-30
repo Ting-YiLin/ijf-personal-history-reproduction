@@ -1,0 +1,74 @@
+{
+  "authority": "R20.5 MAIN and ONLINE APPENDIX PDFs only",
+  "validation_zh_stale_label": "The supplied VALIDATION_ZH.txt calls these R20.4; the PDFs and ENGINE_LOCKS identify R20.5. The PDFs were treated as authority.",
+  "pdf_sha256": {
+    "R20_5_MAIN.pdf": "17d29e1d98b45e218d870c9be542935c892eeb84fed4851abc095cddb9a1cadf",
+    "R20_5_ONLINE_APPENDIX.pdf": "6199a838a4a7ab37f1b10b67273758ed791c3fb161ca2e54951db45c6cf34cfa"
+  },
+  "appendix_page": 19,
+  "section": "Table C.7 and same-selector sensitivity paragraph",
+  "arms": {
+    "cumulative_tuning_9": {
+      "observed": 1.22678778940776,
+      "authority_display": 1.226787789
+    },
+    "cumulative_tuning_12": {
+      "observed": 1.2284072702132187,
+      "authority_display": 1.22840727
+    },
+    "current_tuning_9": {
+      "observed": 1.2256255970540917,
+      "authority_display": 1.225625597
+    },
+    "current_tuning_12": {
+      "observed": 1.2269501719165095,
+      "authority_display": 1.226950172
+    }
+  },
+  "original_arm_replay_max_abs_error": 0.0,
+  "same_selector_grid_delta": {
+    "observed": 0.0016080051389098398,
+    "authority_display": 0.001608,
+    "household_ci_observed": [
+      0.0014021347633870977,
+      0.0018231819907469958
+    ],
+    "household_ci_authority_display": [
+      0.001402,
+      0.001823
+    ],
+    "group_ci_observed": [
+      0.001078315785120246,
+      0.0023207271020035287
+    ],
+    "group_ci_authority_display": [
+      0.001078,
+      0.002321
+    ]
+  },
+  "prior_by_grid_interaction": {
+    "observed": -0.0002834302764919039,
+    "authority_display": -0.000283,
+    "group_ci_observed": [
+      -0.0007226491202605128,
+      -4.159681524184916e-05
+    ],
+    "group_ci_authority_display": [
+      -0.000723,
+      -4.2e-05
+    ]
+  },
+  "block_direction": {
+    "W3": 0.0017701330999392857,
+    "W4": 0.002096582310328917,
+    "W5": 0.0007480209135892969,
+    "W6": 0.0016787713581474801
+  },
+  "numeric_comparison_to_supplied_B07_result": {
+    "common_numeric_fields": 138,
+    "missing_fields": 0,
+    "maximum_absolute_error": 0.0
+  },
+  "status": "HISTORICAL_B07_DIAGNOSTIC_MATCHES_R20_5_AT_PUBLISHED_PRECISION",
+  "scope_note": "Historical regression only. No full fresh R20.5 run or formal model fits were performed in this integration turn."
+}

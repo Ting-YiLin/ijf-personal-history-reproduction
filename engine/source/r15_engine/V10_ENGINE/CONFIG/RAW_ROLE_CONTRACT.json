@@ -1,0 +1,6 @@
+{
+  "GROCERY": {"required_roles": ["transactions_provider_raw", "products_provider_raw"], "fixed_sha256": {}},
+  "HM": {"required_roles": ["transactions_provider_raw", "articles_provider_raw"], "fixed_sha256": {}},
+  "X5": {"required_roles": ["retailhero_original_zip"], "fixed_sha256": {"retailhero_original_zip": "866ace4ff511aa3ad548efba204b61c48048f020ba327616fafc2939c1e00362"}},
+  "REES46": {"required_roles": ["2019-Oct.csv.gz", "2019-Nov.csv.gz", "2019-Dec.csv.gz", "2020-Jan.csv.gz", "2020-Feb.csv.gz", "2020-Mar.csv.gz", "2020-Apr.csv.gz"], "fixed_sha256": {"2019-Oct.csv.gz":"8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147", "2019-Nov.csv.gz":"7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213", "2019-Dec.csv.gz":"da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2", "2020-Jan.csv.gz":"5fa680c3c1951ab323b521392fa8413ac5440a21e629cc6df54d1889dd54d951", "2020-Feb.csv.gz":"e156cce8dce56957622e2bf5efa180daed8827e1bb123a713e09864a77086345", "2020-Mar.csv.gz":"aeb0b473c4d66faf1d152d171e1421e9982873c59c1f3044767ecf7d3d790fdc", "2020-Apr.csv.gz":"dfd72e204870800f0c4c3688f37a4297b445f982e34869412a60ffc17e8b13bb"}}
+}

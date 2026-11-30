@@ -1,0 +1,7 @@
+panel,family,variant,estimate,ci_low,ci_high,cluster_unit,hm_clusters,x5_clusters,valid_draws,source,setting,estimand_type,contrast_id,events,clusters,bootstrap_reps,seed
+standardisation,B1,Observed,-0.0794619831922362,-0.1052066868009564,-0.0602225203229191,product_group,222.0,200.0,2000,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,
+standardisation,B1,Common-depth standardised,0.0646086352099157,-0.0074273273344727,0.1110966295416424,product_group,222.0,200.0,1999,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,
+standardisation,LOGIT,Observed,-0.070517638473889,-0.0940670153096997,-0.0513064440629758,product_group,222.0,200.0,2000,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,
+standardisation,LOGIT,Common-depth standardised,0.085978471125418,0.0190390891006996,0.1293988849969155,product_group,222.0,200.0,1999,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,
+standardisation,HGB,Observed,-0.0694214135527343,-0.0945232121836511,-0.0506016981642098,product_group,222.0,200.0,2000,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,
+standardisation,HGB,Common-depth standardised,0.0796324989661955,0.0110917741504008,0.1230366398705401,product_group,222.0,200.0,1999,M6/SAFE/CROSS_COVERAGE.json; task-cluster bootstrap,,,,,,,

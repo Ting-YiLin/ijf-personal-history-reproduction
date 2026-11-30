@@ -1,0 +1,16 @@
+{
+  "note": "Scientific design and generation settings retained; machine-local roots/bindings removed. This path-free copy is not byte-identical to the frozen source.",
+  "original_bytes": 3212,
+  "original_sha256": "dbf8164d8d1d21ebf754ed6f6127b86e568c8ef51eb13d5a4659996be5181c2d",
+  "redacted_fields": [
+    "binding_dir",
+    "cache_dir",
+    "raw_dir",
+    "raw_files (path values reduced to basenames)",
+    "return_backup",
+    "root",
+    "run_dir"
+  ],
+  "sanitized_sha256": "fd036f16bf5dc4c6405d95196b209b2fcfe799b676f259b2f68223da2de18248",
+  "status": "PASS_SOURCE_HASH_BEFORE_REDACTION"
+}

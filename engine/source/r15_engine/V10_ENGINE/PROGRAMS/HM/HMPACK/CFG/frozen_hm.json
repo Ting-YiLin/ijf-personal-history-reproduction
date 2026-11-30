@@ -1,0 +1,72 @@
+{
+  "competition": "h-and-m-personalized-fashion-recommendations",
+  "required_files": [
+    "articles.csv",
+    "transactions_train.csv"
+  ],
+  "expected_inputs": {
+    "articles_sha256": "25f21882053517f7684ea43f524225a9481a7bb9aab9cf0abfc7fe8c4576a72b",
+    "transactions_sha256": "fff5e3b35c1b26016aa0bf2231be9525bc766eed32c94f1653420b465aef84fa",
+    "transactions_rows": 31788324
+  },
+  "study_clock": {
+    "start": "2019-09-16",
+    "end": "2020-09-20",
+    "weeks": 53,
+    "pre22_end": "2020-02-16",
+    "week_starts_on": "MONDAY",
+    "week_ends_on": "SUNDAY"
+  },
+  "primary_taxonomy": "T2",
+  "taxonomy_fields": [
+    "index_group_name",
+    "product_type_name"
+  ],
+  "choice_set_size": 6,
+  "min_pre_events": 120,
+  "min_pre_customers": 25,
+  "expected_eligible_groups": 225,
+  "expected_primary_groups_local_sha256": "3de219afd118c8aec6c835825b6a536d0916d2a6e3f38f481446d178234bb95e",
+  "group_selection": {
+    "support_window_weeks": [
+      1,
+      22
+    ],
+    "rank": "pre22_support_desc_then_article_id_asc",
+    "retain_unknown_categories": true,
+    "lifecycle_filter": "NONE"
+  },
+  "event_adapter": {
+    "unit": "customer_date_product_group",
+    "duplicate_same_sku_units": "COLLAPSE_TO_ONE_EVENT",
+    "multi_distinct_frozen_sku_same_customer_date_group": "EXCLUDE_AS_AMBIGUOUS",
+    "customer_id_semantics": "consumer_account_proxy_not_household",
+    "time_resolution": "DAY",
+    "same_date_state_update": "BATCH_AFTER_ALL_SAME_DATE_EVENTS_ARE_SCORED"
+  },
+  "formal_run": {
+    "reported_eval_blocks": [
+      "W3",
+      "W4",
+      "W5",
+      "W6"
+    ],
+    "allow_p1_recalibration": false,
+    "allow_b2": false,
+    "allow_learned_gate": false,
+    "allow_taxonomy_change": false,
+    "allow_group_change": false,
+    "allow_date_change": false,
+    "allow_threshold_change": false
+  },
+  "privacy": {
+    "return_raw_hm_files": false,
+    "return_customer_ids": false,
+    "return_article_ids": false,
+    "return_event_rows": false,
+    "return_exact_group_manifest": false
+  },
+  "expected_event_manifest_sha256": "9e312488fd744ae7af16cb483cc6d2130f0e9dfb65baa2693fe4bd8237a6fb29",
+  "development_status": "HM_IS_DEVELOPMENT_DATA_AFTER_ZERO_SHOT_RESULT_REVIEW",
+  "diagnostic_only": true
+}

@@ -1,0 +1,16 @@
+from tolerance import scalar,interval
+assert scalar(40574,40474,'identity')=='REVIEW_IDENTITY'
+assert scalar(40574,40574,'identity')=='PASS_EXACT'
+assert scalar(.83,.83000838,'level')=='PASS_GRADED_NUMERIC'
+assert scalar(.001570738904,.001619480805,'effect')=='REVIEW_TOLERANCE'
+assert scalar(.0030499462,.0030528284,'effect')=='PASS_GRADED_NUMERIC'
+assert scalar(.00001,.000015,'effect')=='REVIEW_NEAR_ZERO'
+assert scalar(.00001,-.00001,'effect')=='REVIEW_SIGN'
+assert scalar(0,0,'effect')=='PASS_STRICT_DIAGNOSTIC'
+assert scalar(1,float('nan'),'level')=='FAIL_NONFINITE_OR_INVALID'
+assert scalar(.1235,.12346,'level',.00005)=='PASS_STRICT_DIAGNOSTIC'
+assert interval((-.0006865959,.0000192511),(-.0007265601,-.0000497583))=='REVIEW_CI_INFERENCE'
+assert interval((.01,.02),(.01001,.02001))=='PASS_CI_NUMERIC'
+assert interval((.01,.02),(.0101,.021),same_draws=False,mc_compatible=False)=='REVIEW_MC'
+assert interval((.01,.02),(.0101,.021),same_draws=False,mc_compatible=True)=='PASS_MC_COMPATIBLE'
+print('PASS: 14 graded tolerance regressions; no market fits')

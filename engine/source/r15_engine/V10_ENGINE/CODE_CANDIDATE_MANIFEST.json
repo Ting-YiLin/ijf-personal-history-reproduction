@@ -1,0 +1,20 @@
+{
+  "candidate_status": "PARTIAL_CANDIDATE_REQUIRES_RESEARCHER_REVIEW",
+  "science_baseline": "V9_APPROVED_METHOD_BASELINE",
+  "v9_candidate_baseline_sha256": "35cc1cdefbbb64ad88e9632950667759f9c76833e4b12c04bef0d1b996605268",
+  "fresh_results_status": "PARTIAL",
+  "fresh_claim_counts": {
+    "fresh": 161,
+    "blocked": 3,
+    "excluded": 16,
+    "total": 180
+  },
+  "source_bindings_included": false,
+  "provider_raw_included": false,
+  "event_level_private_outputs_included": false,
+  "frozen_R11_R12_modified": false,
+  "public_release_authorized": false,
+  "manifest_sha256": "818bbbac7d6b2b1f906133aa5b391940acc338f7c0c84f368123c5acc6d2d00e",
+  "manifest_payload_tree_sha256": "df9ffa61f6662622817cfc5316c3e3b738df5feb7c26d81664686d2082bc59c7",
+  "payload_file_count": 64
+}

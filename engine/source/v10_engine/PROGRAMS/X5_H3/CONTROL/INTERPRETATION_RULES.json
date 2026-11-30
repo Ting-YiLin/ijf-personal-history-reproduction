@@ -1,0 +1,21 @@
+{
+  "frozen_before_formal_run": true,
+  "difference_definition": "left_mean_nll_minus_right_mean_nll_on_identical_events",
+  "negative_difference": "left has lower NLL",
+  "ci_entirely_below_zero": "left setting has lower loss",
+  "ci_entirely_above_zero": "left setting has higher loss",
+  "ci_contains_zero": "direction or magnitude unclear; not evidence of equality",
+  "retune_rule": "R_RAW, R_T30, R_T180 are tuned separately on weeks 9-10 using CURRENT_D28 market state and fixed grid",
+  "mass_preserve_rule": "M_T30 and M_T180 rescale decayed personal vectors to RAW personal total and retain original lambda",
+  "no_cross_variant": "do not mass-preserve and retune simultaneously",
+  "bootstrap": "household-cluster paired bootstrap, 2000 reps, seed 2026100501, event-weighted marginal percentile intervals",
+  "scope_limits": [
+    "post-hoc sensitivity only",
+    "no new half-lives",
+    "no lag curve",
+    "no other datasets",
+    "no HGB refit",
+    "no manuscript modification",
+    "no parameter selection from evaluation results"
+  ]
+}

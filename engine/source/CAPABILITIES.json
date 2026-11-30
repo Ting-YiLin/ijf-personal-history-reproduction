@@ -1,0 +1,133 @@
+{
+  "candidate_status": "PARTIAL_BLOCKED_IMPLEMENTATION_REQUIRED",
+  "routes": {
+    "GLOBAL": {
+      "status": "PARTIAL",
+      "items": [
+        "separate historical verify and raw preflight entry points",
+        "fresh-run receipt adapter with historical digests treated as annotations",
+        "atomic stage checkpoints and independent job failure isolation",
+        "source, code, science-lock, and environment digest contract",
+        "four-market CLI dispatch adapter with isolated output slots and receipt parsing",
+        "route-plan-only command exposes inputs and receipt contracts without launching routes"
+      ],
+      "remaining": [
+        "single private source binding conversion to each legacy route schema is not implemented",
+        "full fresh RAW-to-R16 DAG is not wired or validated"
+      ]
+    },
+    "GROCERY": {
+      "status": "PARTIAL",
+      "items": [
+        "provider-role binding SHA checked",
+        "R15 successful source route recovered",
+        "V10 raw stages and B1 adapters recovered",
+        "12-grid route present as isolated extension source"
+      ],
+      "remaining": [
+        "fresh RAW route must be run in the later authorized validation"
+      ]
+    },
+    "HM": {
+      "status": "PARTIAL",
+      "items": [
+        "articles and transaction archive roles SHA checked",
+        "transaction CSV payload identity SHA checked",
+        "225-group source crosswalk and groups.csv SHA checked",
+        "R16 51 empty ledger cells and 1034 fitted cells were independently reproduced in prior R16 closeout",
+        "R15 and grid-extension routes recovered"
+      ],
+      "remaining": [
+        "fresh RAW rebuild and original per-cell tuning replay have not been run in this integration turn"
+      ]
+    },
+    "X5": {
+      "status": "BLOCKED",
+      "items": [
+        "provider archive, frozen preoutcome map, fixed lambda map, retuned 9/12 extension routes, and original locked HGB source are locally available and hash-addressable"
+      ],
+      "missing": [
+        "original pre-outcome mapping generator with exact seed, ordering, and serialization contract"
+      ],
+      "remaining": [
+        "fresh RAW mapping regeneration cannot be claimed; frozen mapping may be used only as a comparison fixture"
+      ]
+    },
+    "REES46": {
+      "status": "PARTIAL",
+      "items": [
+        "seven provider RAW files and frozen config SHA checked",
+        "frozen transport engine and R15 route recovered",
+        "grid extension raw-to-result receipt available"
+      ],
+      "remaining": [
+        "fresh RAW route has not been executed in this integration turn"
+      ]
+    },
+    "X5_HISTORICAL_HGB": {
+      "status": "AVAILABLE_FOR_LATER_LOCKED_VALIDATION",
+      "items": [
+        "original locked source and one-shot runner exist in a hash-verified archive",
+        "narwhals supplemental wheel version/hash identified"
+      ],
+      "remaining": [
+        "private isolated runtime/wheel setup and RAW preflight are not executed here"
+      ]
+    },
+    "GRID_AND_MECHANISM": {
+      "status": "PARTIAL",
+      "items": [
+        "grid9/grid12 extension source and successful aggregate receipt recovered",
+        "X5 selected map evidence records 415 fitted / 185 fallback out of 600 for the three retuned arms"
+      ],
+      "remaining": [
+        "full original historical parameter reconstruction from provider RAW has not been run; evidence authority remains route-specific"
+      ]
+    },
+    "R15_74": {
+      "status": "AVAILABLE_FOR_LATER_LOCKED_VALIDATION",
+      "items": [
+        "all three successful R15 code digests match R16 HM ledger",
+        "R15 manifest digest matches",
+        "historical 74-fit results available"
+      ],
+      "remaining": [
+        "fresh 74 fits are intentionally not run in this integration turn"
+      ]
+    },
+    "R16": {
+      "status": "PARTIAL",
+      "items": [
+        "historical R16 safe return and original historical validator are retained",
+        "fresh-run receipt adapter implemented"
+      ],
+      "remaining": [
+        "fresh R16 statistics must consume fresh validated R15 event receipts in a later full run"
+      ]
+    },
+    "FIG_TABLE": {
+      "status": "BLOCKED",
+      "missing": [
+        "cell/point/claim lineage matrix tied to the available R16 final text",
+        "verified fresh-result plot pipeline for all final figures"
+      ],
+      "remaining": [
+        "no manuscript edits or figure regeneration performed"
+      ]
+    },
+    "PUBLIC": {
+      "status": "NOT_AUTHORIZED",
+      "items": [
+        "candidate is private and not for publication"
+      ]
+    }
+  },
+  "raw_execution_enabled": false,
+  "local_v2_changes": [
+    "R15 complete original directory hydrated with exact verified repaired core",
+    "V10 missing original files restored",
+    "provider role roster and finite NLL gates repaired",
+    "13 offline tests passed including synthetic four-market command dispatch, receipt handling, X5 execution-config gating, and failure isolation",
+    "no real provider data read; no route process or model fit executed"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "classification": "POST_HOC_SENSITIVITY",
+  "expected_sha256": {
+    "mapping": "08cf92b1c45c56a113cb458032f3caf1ecd82919d5d12f0fa945c5532800e5cb",
+    "raw": "866ace4ff511aa3ad548efba204b61c48048f020ba327616fafc2939c1e00362"
+  },
+  "formal_tasks": 200,
+  "path_fields_removed": true,
+  "pilot_tasks": 25,
+  "point_tolerance": 1e-12,
+  "program": "MRSP_X5_H3_SENSITIVITY_R1",
+  "progress_seconds": 15,
+  "return_zip_target_mb": 50
+}

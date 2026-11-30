@@ -1,0 +1,9 @@
+{
+  "status": "PASS_B05_COPY_PATCH_ONLY",
+  "runner_sha256": "64a526604d49276fe50cbf053ab5965573e32072de1bb19d867c57e726c5351c",
+  "old_sha256": "c15aa62fcf30f4bf93e5ad0877b438f26c31ff468b87e94f25e34d1a55a7199e",
+  "patched_sha256": "011877df85cf2f5172a7c81e2a87ccffb5e506109deded817801c1ff8b3fc861",
+  "changed_file": "v10_engine/TOOLS/v10_fresh_analysis.py",
+  "full_reproduction": "NOT_EXECUTED",
+  "original_archive_sha256": "d65a2105d9753d50c6f4b98beaa1e5bc6caf1565ee86d2f916626eb9bf242782"
+}

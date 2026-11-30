@@ -1,0 +1,181 @@
+{
+  "J": 6,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 2026100101,
+  "calendar": {
+    "C": {
+      "primary_last_sunday": "2019-03-17",
+      "week1_monday": "2018-11-26"
+    },
+    "Z": {
+      "durability_last_sunday": "2020-04-19",
+      "primary_last_sunday": "2020-01-26",
+      "week1_monday": "2019-10-07"
+    }
+  },
+  "final_preoutcome_freeze_sha256": "4da299663ca35b24aadc9414200ee514fd30f9586cdfb6722027f3afd2538593",
+  "h5_min_events_each_block": 20,
+  "h5_min_groups": 50,
+  "half_lives_days": [
+    30,
+    90,
+    180
+  ],
+  "hgb": {
+    "early_stopping": false,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 20260930
+  },
+  "lambda_bins": {
+    "0_2": [
+      0,
+      2
+    ],
+    "10_plus": [
+      10,
+      null
+    ],
+    "3_9": [
+      3,
+      9
+    ]
+  },
+  "lambda_fallback": 5.0,
+  "lambda_grid": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    20,
+    40
+  ],
+  "mappings": {
+    "C": {
+      "sha256": "08cf92b1c45c56a113cb458032f3caf1ecd82919d5d12f0fa945c5532800e5cb"
+    },
+    "Z": {
+      "sha256": "b0869a83fe422626ca9b080fc541be66f0d6bd192e44a25403294713137558f8"
+    }
+  },
+  "origin_config_sha256": "44020adb85c892e5861ca644781acaf3969c6459487e4be1f5a3809704725252",
+  "path_fields_removed": true,
+  "phases": {
+    "Z_extensions": [
+      [
+        17,
+        18
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        27,
+        28
+      ]
+    ],
+    "eval_A": [
+      11,
+      12
+    ],
+    "eval_B": [
+      13,
+      14
+    ],
+    "eval_C": [
+      15,
+      16
+    ],
+    "primary_eval": [
+      11,
+      16
+    ],
+    "tune": [
+      9,
+      10
+    ],
+    "warmup": [
+      1,
+      8
+    ]
+  },
+  "program": "MRSP_IJF_CZ_FINAL_CONFIRMATORY_RUNNER_R1",
+  "raw": {
+    "C": {
+      "file": "retailhero-uplift.zip",
+      "sha256": "866ace4ff511aa3ad548efba204b61c48048f020ba327616fafc2939c1e00362"
+    },
+    "Z": {
+      "files": [
+        [
+          "2019-Oct.csv.gz",
+          "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147"
+        ],
+        [
+          "2019-Nov.csv.gz",
+          "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213"
+        ],
+        [
+          "2019-Dec.csv.gz",
+          "da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2"
+        ],
+        [
+          "2020-Jan.csv.gz",
+          "5fa680c3c1951ab323b521392fa8413ac5440a21e629cc6df54d1889dd54d951"
+        ],
+        [
+          "2020-Feb.csv.gz",
+          "e156cce8dce56957622e2bf5efa180daed8827e1bb123a713e09864a77086345"
+        ],
+        [
+          "2020-Mar.csv.gz",
+          "aeb0b473c4d66faf1d152d171e1421e9982873c59c1f3044767ecf7d3d790fdc"
+        ],
+        [
+          "2020-Apr.csv.gz",
+          "dfd72e204870800f0c4c3688f37a4297b445f982e34869412a60ffc17e8b13bb"
+        ]
+      ]
+    }
+  },
+  "risk_coverage_grid": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    1.0
+  ],
+  "schema": "IJF_R20_5_X5_HGB26_PATHLESS_SCIENCE_LOCK_1"
+}

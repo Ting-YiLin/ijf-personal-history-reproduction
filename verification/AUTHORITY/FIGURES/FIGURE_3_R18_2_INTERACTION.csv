@@ -1,0 +1,6 @@
+contrast,estimate,ci_low,ci_high,source
+B1,0.006156,0.003047,0.008684,Appendix Table C.8 (six-decimal values)
+LOGIT,0.00031,-0.000132,0.000742,Appendix Table C.8 (six-decimal values)
+HGB,-0.000964,-0.001638,-1.7e-05,Appendix Table C.8 (six-decimal values)
+B1 − LOGIT,0.005846,0.002964,0.008227,Appendix Table C.8 (six-decimal values)
+B1 − HGB,0.00712,0.004281,0.009564,Appendix Table C.8 (six-decimal values)

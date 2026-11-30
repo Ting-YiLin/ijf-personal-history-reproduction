@@ -1,0 +1,20 @@
+{
+  "runtime_id": "MRSP_IJF_CP313_WIN_AMD64_R1",
+  "python_tag": "cp313",
+  "platform": "win_amd64",
+  "source_policy": "EXACT_URL_SHA256_ONLY",
+  "packages": [
+    {"name":"numpy","version":"2.5.3","filename":"numpy-2.5.3-cp313-cp313-win_amd64.whl","sha256":"71cad2b2a7451ab79d8f5e71b453485b6775963d5cf794179144a7463fe6e8ec","url":"https://files.pythonhosted.org/packages/f3/ec/100f2b1794ede74a9b3d7ec6b9736927f56713414c1dfe19ab6c383494bf/numpy-2.5.3-cp313-cp313-win_amd64.whl"},
+    {"name":"pandas","version":"3.0.6","filename":"pandas-3.0.6-cp313-cp313-win_amd64.whl","sha256":"f3ce8a6968045481e91a3990e797e348ce13db45ee164a7095bbc824e26c09dd","url":"https://files.pythonhosted.org/packages/c0/bd/63cb67e6903ef6d9c2871916dbcbc09d254da0fe8b870cf62e16b21945f2/pandas-3.0.6-cp313-cp313-win_amd64.whl"},
+    {"name":"scipy","version":"1.18.1","filename":"scipy-1.18.1-cp313-cp313-win_amd64.whl","sha256":"559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28","url":"https://files.pythonhosted.org/packages/93/0e/e0348fbc0dbab65c114cf78957e7dfeb49f8e8b556b4d930cc12ff195e18/scipy-1.18.1-cp313-cp313-win_amd64.whl"},
+    {"name":"scikit-learn","version":"1.9.1","filename":"scikit_learn-1.9.1-cp313-cp313-win_amd64.whl","sha256":"2070f271e5375dc42c6bb93b461ab1c0aa5841d4009267e0cfd95a39dca94a43","url":"https://files.pythonhosted.org/packages/96/45/a10add34c08184d373be9384660c75758128ca881ed27b503b6f6a742478/scikit_learn-1.9.1-cp313-cp313-win_amd64.whl"},
+    {"name":"pyarrow","version":"25.0.1","filename":"pyarrow-25.0.1-cp313-cp313-win_amd64.whl","sha256":"31e49a7888fcdf3a835da33ae777f6bb9a866334e5a789282fc26dcf426f7f15","url":"https://files.pythonhosted.org/packages/31/24/97e8bd98f1e3b07e2ba08bcdff690674fbe16d69a7d2712cc3884665e615/pyarrow-25.0.1-cp313-cp313-win_amd64.whl"},
+    {"name":"psutil","version":"7.2.2","filename":"psutil-7.2.2-cp37-abi3-win_amd64.whl","sha256":"eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988","url":"https://files.pythonhosted.org/packages/b4/90/e2159492b5426be0c1fef7acba807a03511f97c5f86b3caeda6ad92351a7/psutil-7.2.2-cp37-abi3-win_amd64.whl"},
+    {"name":"joblib","version":"1.6.0","filename":"joblib-1.6.0-py3-none-any.whl","sha256":"3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba","url":"https://files.pythonhosted.org/packages/18/53/84099323c2ec4be98d935f63c033ac4151ee83836ca1050ede3b3aadf155/joblib-1.6.0-py3-none-any.whl"},
+    {"name":"threadpoolctl","version":"3.7.0","filename":"threadpoolctl-3.7.0-py3-none-any.whl","sha256":"cd8b60b5641b45c67bbf73c64c843235fc2d8a480c87389f52f5dbee893b86be","url":"https://files.pythonhosted.org/packages/43/3f/f88a53f60a472b46f4023f56d204dd7de33d34c5d2acbfa0d70a674e639e/threadpoolctl-3.7.0-py3-none-any.whl"},
+    {"name":"cloudpickle","version":"3.1.2","filename":"cloudpickle-3.1.2-py3-none-any.whl","sha256":"9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a","url":"https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl"},
+    {"name":"python-dateutil","version":"2.9.0.post0","filename":"python_dateutil-2.9.0.post0-py2.py3-none-any.whl","sha256":"a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427","url":"https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl"},
+    {"name":"six","version":"1.17.0","filename":"six-1.17.0-py2.py3-none-any.whl","sha256":"4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274","url":"https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl"},
+    {"name":"tzdata","version":"2026.4","filename":"tzdata-2026.4-py2.py3-none-any.whl","sha256":"c2169a8b0a7a5e9674da5a135ccdfb2b3e671b333ed9fed17b41f73c34476e81","url":"https://files.pythonhosted.org/packages/f9/bc/8737e8d54cf51106118039b83f485a4783112fab49ea9d044b234978a46e/tzdata-2026.4-py2.py3-none-any.whl"}
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "apparatus_lineage_return_sha256": "da9b9f320e03f1168a7ce45e7998b3ab38f0e990c6c96b142172c09b7abfc224",
+  "binding_dir": "[LOCAL_PATH_REDACTED]",
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 2026100101,
+  "cache_dir": "[LOCAL_PATH_REDACTED]",
+  "core_decision": {
+    "H1": "AURC delta versus random acceptance < 0 and user-cluster bootstrap 95% CI upper < 0",
+    "H2": "both CURRENT_D28-CUM and CURRENT_D28-LAGGED_D28 mean NLL < 0 and both user-cluster bootstrap 95% CI upper < 0",
+    "H4": "HGB_CURRENT-HGB_CUM mean NLL < 0 and bootstrap CI upper < 0; robustness only, not required for core transport support"
+  },
+  "dataset": "REES46 Multi-category",
+  "development": {
+    "end": "2020-01-28",
+    "purpose": "lambda tuning + fixed HGB training only",
+    "start": "2020-01-01"
+  },
+  "evidence_role": "DESIGN_DEVELOPED_CROSS_DOMAIN_TRANSPORT_NOT_PRISTINE_CONFIRMATION",
+  "formal": {
+    "block_days": 7,
+    "end": "2020-04-30",
+    "no_refit": true,
+    "start": "2020-02-01"
+  },
+  "hgb": {
+    "early_stopping": false,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 20260930
+  },
+  "lambda_bins": [
+    "0_2",
+    "3_9",
+    "10_plus"
+  ],
+  "lambda_fallback": 5.0,
+  "lambda_grid": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    20,
+    40
+  ],
+  "program": "MRSP_REES46_FORMAL_TRANSPORT_RUNNER_R1",
+  "prohibitions": [
+    "no performance-based selector changes",
+    "no selector threshold changes after this freeze",
+    "no J change",
+    "no D28/lagged window change",
+    "no refit during February-April",
+    "no subgroup dropping based on outcomes"
+  ],
+  "raw_dir": "[LOCAL_PATH_REDACTED]",
+  "raw_files": [
+    [
+      "2019-Oct.csv.gz",
+      "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147"
+    ],
+    [
+      "2019-Nov.csv.gz",
+      "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213"
+    ],
+    [
+      "2019-Dec.csv.gz",
+      "da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2"
+    ],
+    [
+      "2020-Jan.csv.gz",
+      "5fa680c3c1951ab323b521392fa8413ac5440a21e629cc6df54d1889dd54d951"
+    ],
+    [
+      "2020-Feb.csv.gz",
+      "e156cce8dce56957622e2bf5efa180daed8827e1bb123a713e09864a77086345"
+    ],
+    [
+      "2020-Mar.csv.gz",
+      "aeb0b473c4d66faf1d152d171e1421e9982873c59c1f3044767ecf7d3d790fdc"
+    ],
+    [
+      "2020-Apr.csv.gz",
+      "dfd72e204870800f0c4c3688f37a4297b445f982e34869412a60ffc17e8b13bb"
+    ]
+  ],
+  "return_backup": "[LOCAL_PATH_REDACTED]",
+  "risk_coverage_grid": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    1.0
+  ],
+  "root": "[LOCAL_PATH_REDACTED]",
+  "run_dir": "[LOCAL_PATH_REDACTED]",
+  "selector": {
+    "J": 6,
+    "history_days": 28,
+    "max_categories_per_block": 200,
+    "min_active_days_each_14d": 5,
+    "min_views": 500,
+    "seed": "MRSP_REES46_DYNAMIC_R32_VIEW_SELECTOR_20261001",
+    "signal": "view"
+  }
+}

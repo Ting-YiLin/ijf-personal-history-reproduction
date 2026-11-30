@@ -1,0 +1,70 @@
+{
+  "status": "BASELINE_NUMERIC_REPRODUCED_WITH_AUTHORITY_LIMITS",
+  "historical_source": "V10 handoff aggregate table",
+  "tolerance": 1E-08,
+  "markets": [
+    {
+      "market": "GROCERY",
+      "historical_m0_nll": 1.3794804633637714,
+      "recomputed_m0_nll": 1.3794804633637714,
+      "historical_b1_nll": 1.0711446667116784,
+      "recomputed_b1_anchor_nll": 1.0711446667116784,
+      "events": 40574,
+      "historical_events": 40574,
+      "clusters": 2163,
+      "historical_clusters": 2163,
+      "m0_abs_difference": 0.0,
+      "b1_abs_difference": 0.0,
+      "numeric_reproduction_within_1e-8": true,
+      "note": "X5 anchor is fixed F_RAW; REES46 HGB outputs were placeholder-only and excluded"
+    },
+    {
+      "market": "HM",
+      "historical_m0_nll": 1.2503221852163646,
+      "recomputed_m0_nll": 1.2503221852163648,
+      "historical_b1_nll": 1.22678778940776,
+      "recomputed_b1_anchor_nll": 1.22678778940776,
+      "events": 292846,
+      "historical_events": 292846,
+      "clusters": 199057,
+      "historical_clusters": 199057,
+      "m0_abs_difference": 2.220446049250313E-16,
+      "b1_abs_difference": 0.0,
+      "numeric_reproduction_within_1e-8": true,
+      "note": "X5 anchor is fixed F_RAW; REES46 HGB outputs were placeholder-only and excluded"
+    },
+    {
+      "market": "X5",
+      "historical_m0_nll": 0.9322040365935759,
+      "recomputed_m0_nll": null,
+      "historical_b1_nll": 0.829207657592795,
+      "recomputed_b1_anchor_nll": 0.829207657592795,
+      "events": 1189643,
+      "historical_events": 1189643,
+      "clusters": 299525,
+      "historical_clusters": 299525,
+      "m0_abs_difference": null,
+      "b1_abs_difference": 0.0,
+      "numeric_reproduction_within_1e-8": true,
+      "note": "M0 is the historical reference only; H3 did not recompute M0. The fixed F_RAW B1 anchor was reproduced."
+    },
+    {
+      "market": "REES46",
+      "historical_m0_nll": 1.246896986524009,
+      "recomputed_m0_nll": 1.246896986524009,
+      "historical_b1_nll": 1.0204703685177796,
+      "recomputed_b1_anchor_nll": 1.0204703685177796,
+      "events": 87466,
+      "historical_events": 87466,
+      "clusters": 62004,
+      "historical_clusters": 62004,
+      "m0_abs_difference": 0.0,
+      "b1_abs_difference": 0.0,
+      "numeric_reproduction_within_1e-8": true,
+      "note": "X5 anchor is fixed F_RAW; REES46 HGB outputs were placeholder-only and excluded"
+    }
+  ],
+  "x5_baseline_anchor": "F_RAW fixed lambda map; R_RAW is separately reported as a retuned H3 arm",
+  "rees46_hgb": "NOT_FIT; fixed 0.5 placeholder used only for unused HGB output branch; HGB metrics excluded",
+  "grocery_hm": "Candidate/diagnostic status retained"
+}

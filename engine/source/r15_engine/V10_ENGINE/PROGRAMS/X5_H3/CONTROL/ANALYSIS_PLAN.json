@@ -1,0 +1,115 @@
+{
+  "task_id": "MRSP_X5_H3_SENSITIVITY_R1",
+  "classification": "POST_HOC_SENSITIVITY",
+  "week1_monday": "2018-11-26",
+  "warmup_weeks": [
+    1,
+    8
+  ],
+  "tune_weeks": [
+    9,
+    10
+  ],
+  "eval_weeks": [
+    11,
+    16
+  ],
+  "lambda_grid": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    20,
+    40
+  ],
+  "lambda_fallback": 5.0,
+  "maturity_bins": "RAW_COUNTS_0_2_3_9_10_PLUS",
+  "arms": [
+    "F_RAW",
+    "F_T30",
+    "F_T180",
+    "R_RAW",
+    "R_T30",
+    "R_T180",
+    "M_T30",
+    "M_T180"
+  ],
+  "retuned_arms": [
+    "R_RAW",
+    "R_T30",
+    "R_T180"
+  ],
+  "mass_preserved_original_lambda": [
+    "M_T30",
+    "M_T180"
+  ],
+  "contrasts": [
+    [
+      "F_T180",
+      "F_T30"
+    ],
+    [
+      "F_T180",
+      "F_RAW"
+    ],
+    [
+      "F_T30",
+      "F_RAW"
+    ],
+    [
+      "R_T180",
+      "R_T30"
+    ],
+    [
+      "R_T180",
+      "R_RAW"
+    ],
+    [
+      "R_T30",
+      "R_RAW"
+    ],
+    [
+      "M_T180",
+      "M_T30"
+    ],
+    [
+      "M_T180",
+      "F_RAW"
+    ],
+    [
+      "M_T30",
+      "F_RAW"
+    ]
+  ],
+  "bootstrap": {
+    "cluster": "household",
+    "reps": 2000,
+    "seed": 2026100501,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "event_weighted": true,
+    "marginal_intervals": true,
+    "condition_on_selected_lambda": true
+  },
+  "expected_eval_counts": {
+    "events": 1189643,
+    "households": 299525,
+    "tasks": 200
+  },
+  "baseline_full_precision_tolerance": 1e-12,
+  "other_datasets": false,
+  "refit_hgb": false,
+  "retune_market_experiment": false,
+  "new_half_lives": false,
+  "lag_curve": false,
+  "overwrite_old_outputs": false,
+  "raw_sha256": "866ace4ff511aa3ad548efba204b61c48048f020ba327616fafc2939c1e00362",
+  "mapping_sha256": "08cf92b1c45c56a113cb458032f3caf1ecd82919d5d12f0fa945c5532800e5cb",
+  "v2_cache_sha256": "62ed6b2305aef8cb37da453933b22fe7a40770da90fa236e8fae1844fb468611",
+  "canonical_return_sha256": "1595600c36aaa8000312c82f3dae09e9976e8f517418459dab8fe800ad559fbc"
+}

@@ -1,0 +1,1 @@
+PASS_SYNTHETIC {'matrix_count': 74, 'unique_arm_smoke_fits': 30, 'gradient': 'PASS', 'permutation': 'PASS', 'paired_bootstrap': 'PASS', 'resume': 'PASS', 'frozen_state': 'PASS', 'hash_negative': 'PASS'}
