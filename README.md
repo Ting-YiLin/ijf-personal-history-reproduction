@@ -1,0 +1,22 @@
+# R20.5 science-only reproduction candidate
+
+This is an executable, anonymous candidate for producing the frozen R20.5 analysis from authorized provider inputs. It does not include provider data or the restricted Grocery fixed design. No repository was published and the manuscript was not changed. This package was not run end-to-end from provider data to every current paper table and figure; consult `PRIVATE_REPORT` in the results archive for the verification scope and open items.
+
+## Start
+
+1. Read `LICENSE_SCOPE.md` and `DATA_ACCESS.md`. Acquire provider files and the Grocery fixed design through authorized routes.
+2. Copy `engine/source/LOCAL_REPRO_BINDINGS.example.json` to `engine/source/LOCAL_REPRO_BINDINGS.json`; set local paths while preserving the hashes. Keep that file private.
+3. Use Python 3.13.6. Run `engine/source/SETUP_REPRODUCE.bat` on Windows to install the pinned environment, then `python engine/source/verify_environment.py` and `python CHECK_LOCAL_ASSETS.py`.
+4. Run `engine/source/RUN_REPRODUCE.bat --selftest` for synthetic and negative checks. A formal raw-data run starts only when the locked local inputs are available and will fit models as required by the reproduction design.
+
+## Continue an existing run
+
+Pass `--resume-from <SAME_RUN_ROOT>` to `engine/source/run_reproduce.py`. The runner checks that source and environment fingerprints match. It retains the same run directory and delegates model checkpoint reuse to per-fit source, feature, code, and environment signatures. Do not combine `--resume-from` with `--out` or delete/move checkpoints.
+
+## Current verification boundary
+
+Raw reader and event/feature equivalence have been checked on the supplied author-side run. The Grocery RDS/RDA runtime uses MIT `rdata==1.1.0`; promotions are hash-checked without decoding. This verifies the reader conversion and event adapter, not an independent complete public reproduction of the paper. Rights for provider data and public release of restricted designs remain subject to their holders' terms.
+
+## Fresh-run verification
+Run the locked raw-data entry from a clean checkout with authorized local inputs. `verification/CHECK_FRESH_R205.py` compares new-run table, plot and B07 results against the frozen paper targets, not against archived predictions. The semantic table selector schema is supplied under `engine/source/references/final_targets/` for comparison only. Run `engine/source/stage2_table_gate.py --run <new-run> --out <new-run>/FINAL_VALIDATION` before the paper comparator; the legacy gate status is not the R20.5 decision. The original HGB-26 isolated branch and numerical supplement checks also use fresh results.
+
