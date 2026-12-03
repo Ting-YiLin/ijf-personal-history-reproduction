@@ -112,7 +112,7 @@ def validate_bindings(config_path: Path) -> tuple[dict, dict, Path]:
         "X5": {"retailhero_original_zip"},
         "REES46": {"2019-Oct.csv.gz", "2019-Nov.csv.gz", "2019-Dec.csv.gz", "2020-Jan.csv.gz", "2020-Feb.csv.gz", "2020-Mar.csv.gz", "2020-Apr.csv.gz"},
     }
-    alias = {("HM", "transactions_provider_raw"): "transactions_zip",
+    alias = {("HM", "transactions_provider_raw"): "transactions_csv",
              ("HM", "articles_provider_raw"): "articles_csv"}
     rows = []
     clean_markets = {}
@@ -394,6 +394,9 @@ def produce_raw_stages(cfg: dict, config_path: Path, run: Path, workers: int, th
         "rees_previous_run": str(run / "REES46"),
         "grocery_python": cfg.get("grocery_python", ""),
     }
+    hm_ledger = run / "HM" / "HM_TUNE_LAMBDA_GRID_FORMAL_FRESH.csv"
+    if stage_receipts["HM"]["runner_status_accepted"] and hm_ledger.is_file():
+        bindings["hm_fresh_legacy_tune_ledger"] = {"path": str(hm_ledger), "sha256": sha(hm_ledger)}
     jwrite(run / "PRIVATE" / "R15_BINDINGS.json", bindings)
     selected = [m for m in MARKETS if stage_receipts.get(m, {}).get("runner_status_accepted")]
     if "X5" in selected and not bindings["x5_fresh_lambda_map"]["sha256"]:

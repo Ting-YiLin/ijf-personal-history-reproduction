@@ -250,7 +250,7 @@ def main() -> None:
     pd.DataFrame(rows).to_csv(out_csv, index=False, encoding="utf-8-sig")
     print(json.dumps({"status": payload["overall_status"], "markets": [{"market": x["market"], "status": x["status"],
           "events": x["events"], "clusters": x["clusters"], "stable_events": x["stable_support"]["events"],
-          "stable_clusters": x["stable_support"]["clusters"], "locked_s62": x["locked_s62_replay"]["status"],
+          "stable_clusters": x["stable_support"]["clusters"], "identity_checks_pass": x["identity_checks_pass"],
           "low_minus_high": x["low_minus_high"]} for x in results]}, indent=2))
 
 

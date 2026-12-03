@@ -70,12 +70,39 @@ def reference_lambda_map(d,m,block,ids,ref,setting=None):
   return np.asarray([rows[int(t)][int(b)] for t,b in zip(task,band)],dtype=np.float64)
  raise RuntimeError('BASELINE_LAMBDA_REFERENCE_MARKET')
 
+def hm_fresh_legacy_lambdas(bindings, work):
+ ref=bindings.get('hm_fresh_legacy_tune_ledger')
+ if not ref:raise RuntimeError('HM_FRESH_TUNE_LEDGER_REQUIRED')
+ with (work/'HMPACK/LOCAL/groups.csv').open(encoding='utf-8-sig',newline='') as f:
+  group_ids=[row['product_group_id'] for row in csv.DictReader(f)]
+ tokens={gid:f'G{i+1:03d}' for i,gid in enumerate(sorted(group_ids))}
+ with check(path(ref['path']),ref['sha256']).open(encoding='utf-8-sig',newline='') as f:
+  rows=list(csv.DictReader(f))
+ ledger={}
+ for row in rows:
+  key=(row['block_id'],row['group_token'],row['history_bin'])
+  value=float(row['fresh_selected_lambda'])
+  if key in ledger and ledger[key]!=value:raise RuntimeError('HM_FRESH_TUNE_LEDGER_INCONSISTENT')
+  ledger[key]=value
+ roster={key[1] for key in ledger}
+ ordered=[tokens[gid] for gid in group_ids if tokens[gid] in roster]
+ bands=('0_2','3_9','10_plus')
+ if len(rows)!=23976 or len(ledger)!=2664 or len(ordered)!=222:raise RuntimeError('HM_FRESH_TUNE_LEDGER_ROSTER')
+ return {block:np.array([[ledger[block,token,band] for band in bands] for token in ordered]) for block in FOLDS}
+
 def add_b1(d,m,tr,ev,block,bindings):
  ids=np.flatnonzero(ev);raw=personal(d,'RAW',ids);p={};audit={};lams={}
  def add(name,window,form,grid,tunew=None):
-  if m=='HM' and name in ('B1_HIST_D28','B1_CUMTUNE12'):
-   refname='FRESH_RAW_CUM_TUNE_GRID9' if name=='B1_HIST_D28' else 'FRESH_RAW_CUM_TUNE_GRID12'
-   lam,tune_rows=choose_grid(d,tr,ev,'CUM','RAW',GRID9 if name=='B1_HIST_D28' else GRID12,'',m)
+  if m=='HM' and name=='B1_HIST_D28':
+   bandwidth=maturity(d['RAW'][ids].sum(1))
+   lam=bindings['hm_fresh_legacy_lambdas'][block][d['task'][ids],bandwidth]
+   p[name]=b1(personal(d,form,ids),d[window][ids],lam)
+   audit[name]={'source':'FRESH_RAW_TUNING','reference':'FRESH_HM_LEGACY_GRID9_LEDGER'}
+   lams[name]=lam
+   return
+  if m=='HM' and name=='B1_CUMTUNE12':
+   refname='FRESH_RAW_CUM_TUNE_GRID12'
+   lam,tune_rows=choose_grid(d,tr,ev,'CUM','RAW',GRID12,'',m)
    unique=np.unique(lam);gaps=[float(r['best_to_second_gap']) for r in tune_rows if r.get('best_to_second_gap') is not None]
    fitted=[r for r in tune_rows if not r['fallback']]
    p[name]=b1(personal(d,form,ids),d[window][ids],lam)
@@ -210,6 +237,7 @@ def main():
  try:
   bindings=read(a.bindings);cfg=read(path(bindings['source_config']));src=sources(cfg,m);d,fr=get_features(m,src,bindings,work);report['features']=fr;signature={'feature_sha256':fr['feature_sha256'],'package_sha256':sha(ROOT/'SHA256_MANIFEST.csv')}
   splits=list(split(d,m));indices=np.concatenate([np.flatnonzero(v) for _,_,v in splits]);blocks=[(d['timeblock'][v] if m in ('X5','REES46') else np.full(int(v.sum()),block)) for block,_,v in splits];meta=assemble_meta(d,indices,blocks)
+  if m=='HM':bindings['hm_fresh_legacy_lambdas']=hm_fresh_legacy_lambdas(bindings,work)
   # Baseline gate before expensive fits; save the fresh B1 outputs, including absolute arm losses.
   bp=[];aud={}
   for block,tr,ev in splits:

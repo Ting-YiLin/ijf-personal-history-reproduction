@@ -172,11 +172,8 @@ def v5_closure_cell(run: Path, artifact_name: str, cell_id: str):
     """Read a V5 closure aggregate only when its pre-comparison lock still matches."""
     rel = f"V5_CLOSURE/SAFE/{artifact_name}"
     artifact = run / rel
-    lock_path = run / "V5_CLOSURE" / "SAFE" / "FRESH_CLOSURE_LOCK.json"
-    lock = load_json(lock_path)
-    locked = {str(x.get("path")): str(x.get("sha256")) for x in lock.get("locked_files", [])}
-    if lock.get("status") != "LOCKED_V5_CLOSURE_OUTPUTS_BEFORE_REFERENCE_COMPARISON" \
-            or not artifact.is_file() or locked.get(rel) != sha(artifact):
+    from s94_closure_lock import authorized_aggregate
+    if not authorized_aggregate(run, rel):
         return None
     with artifact.open(encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if str(r.get("cell_id")) == cell_id and r.get("status") == "PASS"]

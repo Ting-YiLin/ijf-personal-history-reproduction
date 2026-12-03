@@ -134,7 +134,7 @@ finally: close_handles()
 manifest=[]
 for gid in sorted(gids):
     p=EVROOT/(gid+'.csv'); manifest.append({'group_id':gid,'sha256':sha256_file(p),'bytes':p.stat().st_size,'single_events':single_counts[gid],'ambiguous_excluded':amb_counts[gid]})
-mp=LOCAL/'EVENT_SHARDS_MANIFEST.json'; mp.write_text(json.dumps(manifest,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8')
+mp=LOCAL/'EVENT_SHARDS_MANIFEST.json'; mp.write_bytes((json.dumps(manifest,sort_keys=True,separators=(',',':'))+'\r\n').encode('utf-8'))
 manifest_hash=sha256_file(mp)
 if manifest_hash!=EXPECTED_MAN: fail(f'CANONICAL_EVENT_MANIFEST_DRIFT:got={manifest_hash}:expected={EXPECTED_MAN}')
 summary={'built_at_utc':utc_now(),'group_count':len(gids),'study_start':str(start),'study_end':str(end),'single_events_total':sum(single_counts.values()),

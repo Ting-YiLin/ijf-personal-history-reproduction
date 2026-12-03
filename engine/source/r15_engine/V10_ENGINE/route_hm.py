@@ -40,6 +40,11 @@ def find_role(source_cfg: dict, role: str) -> dict:
 
 
 def copy_from_zip(raw_zip: Path, dest: Path) -> str:
+    if sha(raw_zip) == EXPECTED_TX:
+        shutil.copyfile(raw_zip, dest)
+        if sha(dest) != EXPECTED_TX:
+            raise RuntimeError("HM_CSV_COPY_HASH_MISMATCH")
+        return EXPECTED_TX
     with zipfile.ZipFile(raw_zip) as z:
         members = [x for x in z.infolist() if Path(x.filename).name == 'transactions_train.csv']
         if len(members) != 1:
@@ -69,7 +74,7 @@ def run(source_config: Path, out: Path, evidence_dir: Path | None = None) -> dic
         cfg = json.loads(source_config.read_text(encoding='utf-8-sig'))
         tx = find_role(cfg, 'transactions_provider_raw')
         art = find_role(cfg, 'articles_provider_raw')
-        if tx['sha256'] != EXPECTED_TX_ZIP or art['sha256'] != EXPECTED_ART:
+        if tx['sha256'] != EXPECTED_TX or art['sha256'] != EXPECTED_ART:
             raise RuntimeError('HM_PROVIDER_RAW_LOCK_MISMATCH')
         pack = out / 'HMPACK'
         src = ROOT / 'PROGRAMS' / 'HM' / 'HMPACK'
@@ -93,7 +98,7 @@ def run(source_config: Path, out: Path, evidence_dir: Path | None = None) -> dic
             log_path = pack / 'LOGS' / (script.removesuffix('.py') + '.txt')
             with log_path.open('w', encoding='utf-8') as log:
                 proc = subprocess.run([sys.executable, '-u', 'PROGRAM/' + script], cwd=pack, env=child_env,
-                                      stdout=log, stderr=subprocess.STDOUT, timeout=7200, check=False)
+                                      stdout=log, stderr=subprocess.STDOUT, timeout=21600, check=False)
             if proc.returncode != 0:
                 raise RuntimeError('HM_COMPONENT_FAILED:' + script + ':exit=' + str(proc.returncode))
         prepared = json.loads((pack / 'STATE' / 'PREPARED.json').read_text(encoding='utf-8'))
@@ -111,7 +116,7 @@ def run(source_config: Path, out: Path, evidence_dir: Path | None = None) -> dic
             **score,
             'status': score.get('status', 'FAILED_ENGINEERING_RUN'),
             'score_stage': 'PASS_CANDIDATE_SCORE_NOT_AUTHORITY',
-            'raw_sha256': {'transactions_zip': tx['sha256'], 'transactions_csv': tx_hash, 'articles_csv': art_hash},
+            'raw_sha256': {'transactions_zip': None, 'transactions_input_representation': 'OFFICIAL_UNCOMPRESSED_CSV', 'transactions_csv': tx_hash, 'articles_csv': art_hash},
             'generated_sha256': observed,
             'group_count': int(built['group_count']),
             'single_events': int(built['single_events_total']),
