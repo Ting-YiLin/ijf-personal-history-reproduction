@@ -16,7 +16,7 @@ EXPECTED = {
     "X5": {"fits": 30, "events": 1189643, "clusters": 299525, "tasks": 200, "depth": [567529, 328500, 230088, 63526]},
     "REES46": {"fits": 12, "events": 87466, "clusters": 62004, "tasks": 402, "depth": [63762, 15903, 5901, 1900]},
 }
-HM_ALIAS = {"transactions_provider_raw": "transactions_zip", "articles_provider_raw": "articles_csv"}
+HM_ALIAS = {"transactions_provider_raw": "transactions_csv", "articles_provider_raw": "articles_csv"}
 REES_ALIAS = {"config": "rees_frozen_config"}
 ROLLING_EVAL_WEEKS = {"W3": (33, 37), "W4": (38, 42), "W5": (43, 47), "W6": (48, 53)}
 NUM = re.compile(r"(?<![A-Za-z0-9])[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?%?(?![A-Za-z0-9])")
@@ -150,12 +150,12 @@ def audit_fresh_fit_execution(run: Path, candidate: Path, commands: list[dict]) 
     run = run.resolve(); candidate = candidate.resolve()
     expected_market_shas = {}
     preflight = read_json(run / "SOURCE_PREFLIGHT.json")
-    preflight_ok = preflight.get("status") == "PASS" and len(preflight.get("roles", [])) == 14 and all(r.get("status") == "PASS" for r in preflight.get("roles", []))
+    preflight_ok = preflight.get("status") == "PASS" and len(preflight.get("roles", [])) == 15 and all(r.get("status") == "PASS" for r in preflight.get("roles", []))
     r15_command = next((c for c in commands if c.get("stage") == "R15_FITS"), None)
     run_summary_path = run / "R15" / "SAFE_RETURN" / "RUN_SUMMARY.json"
     run_summary = read_json(run_summary_path) if run_summary_path.is_file() else {}
     markets = {}; all_fits = []; failures = []
-    if not preflight_ok: failures.append("SOURCE_PREFLIGHT_NOT_14_ROLE_PASS")
+    if not preflight_ok: failures.append("SOURCE_PREFLIGHT_NOT_15_ROLE_PASS")
     if not r15_command: failures.append("R15_FIT_COMMAND_RECEIPT_MISSING")
     elif r15_command.get("exit_code") != 0: failures.append("R15_FIT_COMMAND_EXIT_NOT_ZERO")
     for market, expect in EXPECTED.items():

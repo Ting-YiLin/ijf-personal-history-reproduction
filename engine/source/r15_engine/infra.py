@@ -13,7 +13,7 @@ _role_rows=list(csv.DictReader((ROOT.parent/'source_contract'/'ROLE_SHA_REGISTER
 _registered={(r['market'],r['source_role']):r['sha256'].lower() for r in _role_rows}
 SOURCE_LOCKS={
  'GROCERY':{role:_registered[('GROCERY',role)] for role in ('transactions_provider_raw','products_provider_raw','promotions_provider_raw')},
- 'HM':{'transactions_provider_raw':_registered[('HM','transactions_zip')],
+ 'HM':{'transactions_provider_raw':_registered[('HM','transactions_csv')],
        'articles_provider_raw':_registered[('HM','articles_csv')]},
  'X5':{'retailhero_original_zip':_registered[('X5','retailhero_original_zip')]},
  'REES46':{name:_registered[('REES46',name)] for name in

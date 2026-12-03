@@ -67,8 +67,8 @@ def run_command(command: list[str], cwd: Path, log_path: Path, env: dict[str, st
             "log_sha256": sha(log_path), "tail": "\n".join(p.stdout.splitlines()[-12:])}
 
 
-def source_code_hashes(candidate: Path, frozen_config: Path) -> dict[str, str]:
-    grid = candidate / "grid12_success"
+def source_code_hashes(candidate: Path, frozen_config: Path, grid_root: Path | None = None) -> dict[str, str]:
+    grid = grid_root if grid_root is not None else candidate / "grid12_success"
     sources = {
         "v5_closure": candidate / "v5_closure.py",
         "grocery_route": grid / "route_grocery.py",

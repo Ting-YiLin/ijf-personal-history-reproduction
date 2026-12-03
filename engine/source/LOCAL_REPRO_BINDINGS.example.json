@@ -21,7 +21,7 @@
       {
         "role": "transactions_provider_raw",
         "path": "REPLACE_WITH_PROVIDER_FILE/HM/transactions_provider_raw",
-        "sha256": "5fcc90e80355e35aa04c04aa5c47587f4c6817eb3ba4ed3dc685b89a591559e3"
+        "sha256": "fff5e3b35c1b26016aa0bf2231be9525bc766eed32c94f1653420b465aef84fa"
       },
       {
         "role": "articles_provider_raw",
