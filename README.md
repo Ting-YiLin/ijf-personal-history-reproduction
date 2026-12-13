@@ -1,6 +1,6 @@
-# R20.5 science-only reproduction candidate
+# Reproduction materials for *How Much Does Personal History Add?*
 
-This is an executable, anonymous candidate for producing the frozen R20.5 analysis from authorized provider inputs. It does not include provider data or the restricted Grocery fixed design. No repository was published and the manuscript was not changed. This package was not run end-to-end from provider data to every current paper table and figure; consult `PRIVATE_REPORT` in the results archive for the verification scope and open items.
+This public repository contains an executable, author-prepared reproduction candidate for the frozen R20.5 analysis underlying the December 2026 working paper by **Ting-Yi Lin**. It does not include provider raw data or the restricted Grocery fixed design. The candidate has not been run end-to-end from provider data to every table and figure in the current manuscript. The paper's Data and code availability section describes the separate author-side checks and their limits; these checks are not independent third-party verification.
 
 ## Start
 
@@ -18,21 +18,13 @@ Pass `--resume-from <SAME_RUN_ROOT>` to `engine/source/run_reproduce.py`. The ru
 Raw reader and event/feature equivalence have been checked on the supplied author-side run. The Grocery RDS/RDA runtime uses MIT `rdata==1.1.0`; promotions are hash-checked without decoding. This verifies the reader conversion and event adapter, not an independent complete public reproduction of the paper. Rights for provider data and public release of restricted designs remain subject to their holders' terms.
 
 ## Fresh-run verification
-Run the locked raw-data entry from a clean checkout with authorized local inputs. `verification/CHECK_FRESH_R205.py` compares new-run table, plot and B07 results against the frozen paper targets, not against archived predictions. The semantic table selector schema is supplied under `engine/source/references/final_targets/` for comparison only. Run `engine/source/stage2_table_gate.py --run <new-run> --out <new-run>/FINAL_VALIDATION` before the paper comparator; the legacy gate status is not the R20.5 decision. The original HGB-26 isolated branch and numerical supplement checks also use fresh results.
 
+Run the locked raw-data entry from a clean checkout with authorized local inputs. `verification/CHECK_FRESH_R205.py` compares new-run table, plot and B07 results against the frozen paper targets, not against archived predictions. The semantic table selector schema is supplied under `engine/source/references/final_targets/` for comparison only. Run `engine/source/stage2_table_gate.py --run <new-run> --out <new-run>/FINAL_VALIDATION` before the paper comparator; the legacy gate status is not the R20.5 decision. The original HGB-26 isolated branch and numerical supplement checks also use fresh results.
 
 ### S9.4 same-run closure
 
-For the V25 cloud preparation path, bind the official H&M transactions CSV verified by its
-content SHA-256 and supply the hash-locked Grocery design as a private external input.
-From the repository root, use the locked environment to prepare S9.4 after an existing
-run has produced its two grid9 pair files, and before creating the table trace:
+For the V25 cloud preparation path, bind the official H&M transactions CSV verified by its content SHA-256 and supply the hash-locked Grocery design as a private external input. From the repository root, use the locked environment to prepare S9.4 after an existing run has produced its two grid9 pair files, and before creating the table trace:
 
     python engine/source/run_s94_grid12.py --run <new-run>
 
-This command runs the two grid12 sensitivity routes, writes the aggregate, and locks its
-actual bytes before comparison. The main science run and HGB models have separate entry
-points. For the same-run lambda and S6.2 table inputs used by V25, run
-`v4_acceptance.build_lambda_summary(run)` and `v4_acceptance.build_s62_summary(run)`
-before invoking stage 2 under the same locked environment. The acceptance tolerances
-remain those of `verification/CHECK_FRESH_R205.py`.
+This command runs the two grid12 sensitivity routes, writes the aggregate, and locks its actual bytes before comparison. The main science run and HGB models have separate entry points. For the same-run lambda and S6.2 table inputs used by V25, run `v4_acceptance.build_lambda_summary(run)` and `v4_acceptance.build_s62_summary(run)` before invoking stage 2 under the same locked environment. The acceptance tolerances remain those of `verification/CHECK_FRESH_R205.py`.
